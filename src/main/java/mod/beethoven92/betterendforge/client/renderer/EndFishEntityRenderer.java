@@ -7,7 +7,6 @@ import mod.beethoven92.betterendforge.common.entity.EndFishEntity;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 
 public class EndFishEntityRenderer extends RenderLiving<EndFishEntity> {
@@ -16,33 +15,18 @@ public class EndFishEntityRenderer extends RenderLiving<EndFishEntity> {
 
 	public EndFishEntityRenderer(RenderManager renderManager) {
 		super(renderManager, new EndFishEntityModel(), 0.5F);
-		this.addLayer(new EyesLayer<>(this, new EndFishEntityModel()));
+		this.addLayer(new EyesLayer<>(this, new EndFishEntityModel(), entity -> GLOW[Math.max(0, Math.min(entity.getVariant(), GLOW.length - 1))]));
 	}
 
 	@Override
 	protected ResourceLocation getEntityTexture(EndFishEntity entity) {
-		return TEXTURE[entity.getVariant()];
+		return TEXTURE[Math.max(0, Math.min(entity.getVariant(), TEXTURE.length - 1))];
 	}
 
 	@Override
 	protected void preRenderCallback(EndFishEntity entity, float partialTickTime) {
 		float scale = entity.getScale();
 		GlStateManager.scale(scale, scale, scale);
-	}
-
-	@Override
-	protected void renderModel(EndFishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor) {
-		super.renderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
-		this.bindTexture(GLOW[entity.getVariant()]);
-		GlStateManager.enableBlend();
-		GlStateManager.disableAlpha();
-		GlStateManager.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-		GlStateManager.depthMask(!entity.isInvisible());
-		GlStateManager.disableLighting();
-		GlStateManager.enableLighting();
-		GlStateManager.depthMask(true);
-		GlStateManager.disableBlend();
-		GlStateManager.enableAlpha();
 	}
 
 	static {

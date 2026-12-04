@@ -8,7 +8,6 @@ import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -125,7 +124,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 		if (searchForAirAbove(worldIn, pos))
 		{
 			IBlockState startLeaf = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.LEAF, true);
-			IBlockState roots = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.SHAPE, TripleShape.BOTTOM).withProperty(BlockLiquid.LEVEL, 0);
+			IBlockState roots = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.SHAPE, TripleShape.BOTTOM);
 			IBlockState stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
 			IBlockState flower = ModBlocks.END_LOTUS_FLOWER.getDefaultState();
 
@@ -134,7 +133,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			bpos.move(EnumFacing.UP);
 			while (worldIn.getBlockState(bpos).getMaterial() == Material.WATER)
 			{
-				worldIn.setBlockState(bpos, stem.withProperty(BlockLiquid.LEVEL, 0), 3);
+				worldIn.setBlockState(bpos, stem, 3);
 				bpos.move(EnumFacing.UP);
 			}
 
@@ -161,7 +160,10 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 					worldIn.setBlockState(bpos, flower, 3);
 					bpos.move(EnumFacing.DOWN);
 					stem = worldIn.getBlockState(bpos);
-					worldIn.setBlockState(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP), 3);
+					if (stem.getBlock() == ModBlocks.END_LOTUS_STEM)
+					{
+						worldIn.setBlockState(bpos, stem.withProperty(EndLotusStemBlock.SHAPE, TripleShape.TOP), 3);
+					}
 					return;
 				}
 				worldIn.setBlockState(bpos, stem, 3);
@@ -179,10 +181,6 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			if (stem.getBlock()!=(ModBlocks.END_LOTUS_STEM))
 			{
 				stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
-				if (!worldIn.getBlockState(bpos.north()).getMaterial().isReplaceable())
-				{
-					stem = stem.withProperty(BlockLiquid.LEVEL, 0);
-				}
 			}
 
 			if (worldIn.getBlockState(bpos.offset(dir)).getBlock()==(ModBlocks.END_LOTUS_LEAF))
